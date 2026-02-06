@@ -5,3 +5,40 @@ build_distrib/temp
 
 # ignore EEZ Studio state files
 **/*.eez-project-ui-state
+
+build/
+.vscode/
+
+*/.venv
+
+# ESP-IDF build artifacts
+source/CMakeCache.txt
+source/CMakeFiles/
+source/Makefile
+source/cmake_install.cmake
+source/compile_commands.json
+source/config.env
+source/config/
+source/esp-idf/
+source/bootloader-prefix/
+source/gdbinit/
+source/kconfigs.in
+source/kconfigs_projbuild.in
+source/ldgen_libraries
+source/ldgen_libraries.in
+source/project_description.json
+
+# Flash arguments and artifacts
+source/app-flash_args
+source/bootloader-flash_args
+source/flash_app_args
+source/flash_args
+source/flash_args.in
+source/flash_bootloader_args
+source/flash_project_args
+source/flasher_args.json
+source/otadata-flash_args
+source/partition-table-flash_args
+
+# Log files
+source/ignorelogs/

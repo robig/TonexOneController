@@ -1,40 +1,134 @@
+/* Theme Variables */
+:root[data-theme="dark"] {
+    --bg-primary: #1F1F1F;
+    --bg-secondary: #2A2A2A;
+    --bg-tertiary: #333333;
+    --text-primary: #FFFFFF;
+    --text-secondary: #C0C0C0;
+    --text-muted: #777777;
+    --accent-primary: #FB9230;
+    --accent-hover: #513D2B;
+    --border-color: #666666;
+    --input-bg: #1f1f1f;
+    --input-track: #666666;
+    --input-track-hover: #888888;
+    --shadow-color: rgba(0, 0, 0, 0.6);
+    --toast-bg: #2A2A2A;
+}
+
+:root[data-theme="light"] {
+    --bg-primary: #F5F5F5;
+    --bg-secondary: #FFFFFF;
+    --bg-tertiary: #E8E8E8;
+    --text-primary: #1F1F1F;
+    --text-secondary: #4A4A4A;
+    --text-muted: #888888;
+    --accent-primary: #FB9230;
+    --accent-hover: #FFA550;
+    --border-color: #CCCCCC;
+    --input-bg: #FFFFFF;
+    --input-track: #CCCCCC;
+    --input-track-hover: #AAAAAA;
+    --shadow-color: rgba(0, 0, 0, 0.15);
+    --toast-bg: #FFFFFF;
+}
+
+/* Smooth theme transitions */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Theme toggle button */
+#theme-toggle {
+    background-color: transparent !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-secondary) !important;
+    transition: all 0.2s ease;
+}
+
+#theme-toggle:hover {
+    background-color: var(--bg-tertiary) !important;
+    color: var(--accent-primary) !important;
+    border-color: var(--accent-primary) !important;
+}
+
+#theme-toggle svg {
+    transition: transform 0.3s ease;
+}
+
+#theme-toggle:active svg {
+    transform: rotate(20deg);
+}
+
+/* Navbar theme overrides */
+.navbar-dark {
+    background-color: var(--bg-secondary) !important;
+}
+
+.navbar-dark .navbar-brand,
+.navbar-dark .navbar-nav .nav-link {
+    color: var(--text-secondary) !important;
+}
+
+.navbar-dark .navbar-brand:hover,
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: var(--accent-primary) !important;
+}
+
+.form-select {
+    background-color: var(--input-bg) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+.form-label {
+    color: var(--text-secondary);
+}
+
+.text-white {
+    color: var(--text-primary) !important;
+}
+
 .bg{
-    background-color: #1F1F1F;
+    background-color: var(--bg-primary);
 }
 
 .nav_bg{
-    background-color: #2A2A2A;
+    background-color: var(--bg-secondary);
 }
 
 .nav_text{
-    color: #C0C0C0;
+    color: var(--text-secondary);
 }
 
 .selected_text{
-    color: #FB9230;
+    color: var(--accent-primary);
 }
 
 input[type=range]{
     -webkit-appearance: none;
+    appearance: none;
 }
 
 input[type=range]::-webkit-slider-runnable-track {
     width: 300px;
     height: 5px;
-    background: #666666;
+    background: var(--input-track);
     border: none;
     border-radius: 3px;
 }
 
 input[type=range]::-webkit-slider-thumb {
     -webkit-appearance: none;
+    appearance: none;
     border: none;
     height: 16px;
     width: 16px;
     border-radius: 50%;
-    background: #FB9230;
+    background: var(--accent-primary);
     margin-top: -4px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    box-shadow: 0 2px 6px var(--shadow-color);
+    cursor: pointer;
 }
 
 input[type=range]:focus {
@@ -42,12 +136,12 @@ input[type=range]:focus {
 }
 
 input[type=range]:focus::-webkit-slider-runnable-track {
-    background: #888;
+    background: var(--input-track-hover);
 }
 
 .tab {
   float: left;
-  background-color: #2A2A2A;
+  background-color: var(--bg-secondary);
   width: 15%;
   min-width: 70px;
   height: 640px;
@@ -57,7 +151,7 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 .tab button {
   display: block;
   background-color: inherit;
-  color: #C0C0C0;
+  color: var(--text-secondary);
   padding: 17px 10px;
   width: 100%;
   border: none;
@@ -70,13 +164,13 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 
 /* Change background color of buttons on hover */
 .tab button:hover {
-  background-color: #513D2B;
+  background-color: var(--accent-hover);
 }
 
 /* Create an active/current "tab button" class */
 .tab button.active {
-  background-color: #513D2B;
-  color: #FB9230;
+  background-color: var(--accent-hover);
+  color: var(--accent-primary);
 }
 
 /* Style the tab content */
@@ -91,13 +185,13 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 .form-switch .form-check-input {
     height: 20px;
     width: 42px;
-    background-color: #666666;
-    fill: #ffffff;
+    background-color: var(--border-color);
+    fill: var(--text-primary);
 }
 
 .form-switch .form-check-input:checked {
-    background-color: #513D2B;
-    border-color: #FB9230;
+    background-color: var(--accent-hover);
+    border-color: var(--accent-primary);
 } 
 
 .bootstrap-select.btn-group .dropdown-menu li a:hover {
@@ -110,9 +204,9 @@ input[type=range]:focus::-webkit-slider-runnable-track {
     visibility: hidden;
     min-width: 300px;
     margin-left: -150px;
-    background-color: #2A2A2A;
-    color: #FFF;
-    text-align: center; /* Fallback for non-flex scenarios */
+    background-color: var(--toast-bg);
+    color: var(--text-primary);
+    text-align: center;
     border-radius: 10px;
     padding: 20px;
     position: fixed;
@@ -120,13 +214,14 @@ input[type=range]:focus::-webkit-slider-runnable-track {
     left: 50%;
     bottom: 50%;
     font-size: 18px;
-    outline: #FB9230 solid 5px;
+    outline: var(--accent-primary) solid 5px;
     box-sizing: border-box;
     display: flex; 
     align-items: center; 
     justify-content: center; 
     height: auto; 
-    min-height: 90px; 
+    min-height: 90px;
+    box-shadow: 0 4px 20px var(--shadow-color);
 }
 
 .toast-container{
@@ -156,15 +251,17 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 .select_style {
     width: 100%; 
     max-width: 350px; 
-    color:white; 
-    background: #1f1f1f;
+    color: var(--text-primary); 
+    background: var(--input-bg);
+    border-color: var(--border-color);
 }
 
 .text_entry_style {
     width: 100%; 
     max-width: 350px; 
-    color:white; 
-    background: #1f1f1f;
+    color: var(--text-primary); 
+    background: var(--input-bg);
+    border-color: var(--border-color);
 }
 
 .mod-table-server-icon{
@@ -178,7 +275,7 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 }
 
 .fxtab {
-  background-color: #2A2A2A;
+  background-color: var(--bg-secondary);
   width: 100%; 
   max-width: 370px; 
 }
@@ -187,7 +284,7 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 .fxtab button {
   display: block;
   background-color: inherit;
-  color: #C0C0C0;
+  color: var(--text-secondary);
   padding: 10px 5px;
   width: 100%;
   border: none;
@@ -200,13 +297,13 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 
 /* Change background color of buttons on hover */
 .fxtab button:hover {
-  background-color: #513D2B;
+  background-color: var(--accent-hover);
 }
 
 /* Create an active/current "tab button" class */
 .fxtab button.active {
-  background-color: #513D2B;
-  color: #FB9230;
+  background-color: var(--accent-hover);
+  color: var(--accent-primary);
 }
 
 /* Style the tab content */
@@ -217,7 +314,7 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 
 /* Style the buttons inside the tab */
 .fxtablink {
-  color: #C0C0C0;
+  color: var(--text-secondary);
   padding: 10px 10px;
 }
 
@@ -228,7 +325,7 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 
 /* Style the buttons inside the tab */
 .ifxtablink {
-  color: #C0C0C0;
+  color: var(--text-secondary);
   padding: 10px 10px;
 }
 
@@ -237,32 +334,33 @@ input[type=range]:focus::-webkit-slider-runnable-track {
     height: 150px;
     margin-left: 25%;
     border-radius: 25px;
-    border-color: #FB9230;
+    border-color: var(--accent-primary);
     border-width: 4px;
     border-style: none;
-    background-color: #2A2A2A;
+    background-color: var(--bg-secondary);
     transition: background 0.2s;
-    box-shadow: 0px 2px 15px #00000030;
+    box-shadow: 0px 2px 15px var(--shadow-color);
+    cursor: pointer;
 }
 
 .bpm-tap:active {
-    background: #513D2B;
+    background: var(--accent-hover);
 }
 
 .dl-indicator{
     width: 25px;
     height: 25px;
     border-radius: 50%;
-    background-color: #2A2A2A;
-    box-shadow: 0px 2px 15px #00000030;
+    background-color: var(--bg-secondary);
+    box-shadow: 0px 2px 15px var(--shadow-color);
 }
 
 .mo-indicator{
     width: 25px;
     height: 25px;
     border-radius: 50%;
-    background-color: #2A2A2A;
-    box-shadow: 0px 2px 15px #00000030;
+    background-color: var(--bg-secondary);
+    box-shadow: 0px 2px 15px var(--shadow-color);
     animation: mo-animation;
     animation-duration: 0s;
     animation-iteration-count: infinite;
@@ -270,16 +368,16 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 
 @keyframes mo-animation {
     0% {
-        background-color: #2A2A2A;
-        box-shadow: 0px 2px 15px #00000030;
+        background-color: var(--bg-secondary);
+        box-shadow: 0px 2px 15px var(--shadow-color);
     }
     50% {
-        background-color: #FB9230;
-        box-shadow: 0 2px 15px #FB9230d0;
+        background-color: var(--accent-primary);
+        box-shadow: 0 2px 15px rgba(251, 146, 48, 0.8);
     }
     100% {
-        background-color: #2A2A2A;
-        box-shadow: 0px 2px 15px #00000030;
+        background-color: var(--bg-secondary);
+        box-shadow: 0px 2px 15px var(--shadow-color);
     }
 }
 
@@ -329,18 +427,18 @@ input[type=range]:focus::-webkit-slider-runnable-track {
     position:fixed; 
     height:100%;
     width:100%;
-    z_index:0;	
-    background: rgba(0, 0,0, 0.7);
+    z-index:0;
+    background: rgba(0, 0, 0, 0.7);
     display: none;
 }
 
 #value_input {
-    color: #ccc;
+    color: var(--text-secondary);
     opacity: 1;
     position:fixed; 
-    background-color: #333;
+    background-color: var(--bg-tertiary);
     text-align:center;
-    border: 5px solid;
+    border: 5px solid var(--accent-primary);
     position: absolute;
     top: 40%;
     left: 50%;
@@ -350,7 +448,7 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 }
 
 .home-label {
-    color: #ccc;
+    color: var(--text-secondary);
     text-align:center;
 }
 
@@ -374,6 +472,61 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 @media (max-width: 560px) {
     .fx_icon_container {
         grid-template-columns: repeat(4, 1fr); 
+    }
+}
+
+/* Fixed FX Icon Navigation Bar */
+.fx_icon_container_fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    justify-items: center;
+    align-items: center;
+    background-color: var(--bg-secondary);
+    border-top: 2px solid var(--accent-primary);
+    padding: 12px 8px;
+    box-sizing: border-box;
+    z-index: 1000;
+    box-shadow: 0 -4px 12px var(--shadow-color);
+}
+
+.fx_icon_container_fixed img {
+    height: 50px;
+    width: auto;
+    max-width: 100%;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0.8;
+}
+
+.fx_icon_container_fixed img:hover {
+    transform: scale(1.15);
+    opacity: 1;
+}
+
+.fx_icon_container_fixed img:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+    .fx_icon_container_fixed {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        padding: 10px 6px;
+    }
+    
+    .fx_icon_container_fixed img {
+        height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .fx_icon_container_fixed img {
+        height: 35px;
     }
 }
 
@@ -404,6 +557,7 @@ canvas {
     display: none;                    /* hidden by default */
     padding: 0.4rem 0.4rem;        /* reduced padding, especially on mobile */
     min-height: calc(100vh - 66px);  /* full height minus navbar height */
+    padding-bottom: 100px;           /* space for fixed FX icon bar */
 }
 .content-section.active {
     display: block;                   /* shown when it has .active */

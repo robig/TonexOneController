@@ -6,7 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Tonex One">
-    <title>Tonex/GP5 Controller Project</title>
+    <title>RG Tonex Controller Project</title>
     
   </head>
   
@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="bootstrap.css">
     <link rel="stylesheet" href="index.css">
     <script src="bootstrap.js"></script>
-    <script src="jquery.js"></script>
               
     <nav class="navbar navbar-dark bg-dark px-3 py-2">
         <div class="container-fluid d-flex flex-column flex-md-row align-items-center align-items-md-start justify-content-between">
@@ -45,23 +44,17 @@
                     <!-- JavaScript will inject the menu here -->
                 </ul>
             </div>
+            <button id="theme-toggle" onclick="toggleTheme()" class="btn btn-sm btn-outline-secondary ms-2" 
+                    style="border: none; padding: 0.5rem; display: flex; align-items: center; justify-content: center;" 
+                    title="Toggle theme">
+                <!-- Icon will be injected by JavaScript -->
+            </button>
         </div>
     </nav>
 
     <div class="content-wrapper">
         <div id="Home" class="content-section active">
             <div class="col py-3 text-white">
-                <div class="fx_icon_container">
-                    <img id="fx_image_gate">
-                    <img id="fx_image_eq">
-                    <img id="fx_image_amp">
-                    <img id="fx_image_cab">
-                    <img id="fx_image_comp">
-                    <img id="fx_image_mod">
-                    <img id="fx_image_dly">
-                    <img id="fx_image_rvb">
-                </div> 
-                <br>
                 <div class="container" style="text-align: center;">
                     <label class="home-label">Version V2.0.2.2</label>
                 </div>  
@@ -1396,6 +1389,9 @@
                         <option value="16">16</option>
                         </select>  
                     </div>
+                    <div class="container">
+                        This is a test
+                    </div>
                     <br>
                     <br>
                     <div class="container">
@@ -2089,6 +2085,18 @@
                 </p>
             </div>
         </div>
+    </div>
+
+    <!-- Fixed FX Icon Navigation Bar -->
+    <div class="fx_icon_container_fixed">
+        <img id="fx_image_gate" class="fx-icon-clickable" data-target="NoiseGate" title="Noise Gate">
+        <img id="fx_image_amp" class="fx-icon-clickable" data-target="Amplifier" title="Amplifier">
+        <img id="fx_image_cab" class="fx-icon-clickable" data-target="Cabinet" title="Cabinet">
+        <img id="fx_image_eq" class="fx-icon-clickable" data-target="Equalisation" title="EQ">
+        <img id="fx_image_comp" class="fx-icon-clickable" data-target="Compressor" title="Compressor">
+        <img id="fx_image_mod" class="fx-icon-clickable" data-target="Modulation" title="Modulation">
+        <img id="fx_image_dly" class="fx-icon-clickable" data-target="Delay" title="Delay">
+        <img id="fx_image_rvb" class="fx-icon-clickable" data-target="Reverb" title="Reverb">
     </div>
     
     <div id="toast"></div>
