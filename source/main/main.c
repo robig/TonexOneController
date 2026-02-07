@@ -69,6 +69,7 @@ limitations under the License.
 #include "tonex_params.h"
 #include "valeton_params.h"
 #include "platform_common.h"
+#include "encoder_integration.h"
 
 #define I2C_MASTER_FREQ_HZ              400000      /*!< I2C master clock frequency */
 #define I2C_MASTER_TX_BUF_DISABLE       0           /*!< I2C master doesn't need buffer */
@@ -286,6 +287,10 @@ void app_main(void)
     {
         footswitches_init(ic2_bus_handle_2, EXTERNAL_IO_EXPANDER_MUTEX);
     }
+
+    // init Rotary Encoder
+    ESP_LOGI(TAG, "Init encoder");
+    encoder_integration_init();
 
     if (control_get_config_item_int(CONFIG_ITEM_BT_MODE) != BT_MODE_DISABLED)
     {

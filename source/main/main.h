@@ -295,6 +295,11 @@ extern SemaphoreHandle_t I2CMutex_2;
     // leds
     #define LED_OUTPUT_GPIO_NUM   GPIO_NUM_48
 
+    // Rotary Encoder
+    #define ENCODER_CLK_GPIO    GPIO_NUM_12
+    #define ENCODER_DT_GPIO     GPIO_NUM_13
+    #define ENCODER_SW_GPIO     GPIO_NUM_15
+
 #elif CONFIG_TONEX_CONTROLLER_HARDWARE_PLATFORM_M5ATOMS3R    
     // I2C bus 1 
     #define I2C_MASTER_1_SCL_IO  GPIO_NUM_0       

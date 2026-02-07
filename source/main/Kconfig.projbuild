@@ -134,6 +134,13 @@ menu "Tonex Controller Configuration"
         default 0
         help
             Set the number of leds the platform has 
+
+    config TONEX_CONTROLLER_ROTARY_ENCODER_ENABLE
+        bool "Enable Rotary Encoder"
+        default "n"
+        help
+            Enable this option if a rotary encoder with push button is connected.
+            GPIO pins are defined in main.h for each platform.
             
     config EXAMPLE_DOUBLE_FB
         bool "Use double Frame Buffer"
