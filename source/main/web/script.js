@@ -841,11 +841,12 @@ const DEVICE_MENUS = {
         </li>
         <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                <svg class="menu-icon" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+                <svg class="menu-icon" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.527 1.79 3.065 1.79 3.592 0l.094-.319a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
                 Config
             </a>
             <ul class="dropdown-menu">
                 <li><a class="dropdown-item menu-link" data-target="Presets" href="#"><svg class="menu-icon" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3z"/></svg> Preset Map</a></li>
+                <li><a class="dropdown-item menu-link" data-target="PCMap" href="#"><svg class="menu-icon" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4.414a1 1 0 0 0-.707.293L.854 15.146A.5.5 0 0 1 0 14.793V2zm5 4a1 1 0 1 0-2 0 1 1 0 0 0 2 0zm4 0a1 1 0 1 0-2 0 1 1 0 0 0 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg> PC Map</a></li>
                 <li><a class="dropdown-item menu-link" data-target="Bluetooth" href="#"><svg class="menu-icon" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/><path d="M6.854 4.854 4 7.707V4.5a.5.5 0 0 0-1 0v7a.5.5 0 0 0 1 0V8.293l2.854 2.853a.5.5 0 0 0 .707-.707L5.707 8l2.854-2.854a.5.5 0 0 0-.707-.707z"/></svg> Bluetooth</a></li>
                 <li><a class="dropdown-item menu-link" data-target="Midi" href="#"><svg class="menu-icon" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg> MIDI</a></li>
                 <li><a class="dropdown-item menu-link" data-target="Internal" href="#"><svg class="menu-icon" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/><path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319z"/></svg> Direct FS</a></li>
@@ -884,9 +885,10 @@ const DEVICE_MENUS = {
         <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Config</a>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item menu-link" data-target="Presets" href="#">Preset Map</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Presets" href="#">Preset Order</a></li>
                 <li><a class="dropdown-item menu-link" data-target="Bluetooth" href="#">Bluetooth</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Midi" href="#">Midi</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Midi" href="#">MIDI Generic</a></li>
+                <li><a class="dropdown-item menu-link" data-target="PCMap" href="#">MIDI PC Map</a></li>
                 <li><a class="dropdown-item menu-link" data-target="Internal" href="#">Direct FS</a></li>
                 <li><a class="dropdown-item menu-link" data-target="External" href="#">External FS</a></li>
                 <li><a class="dropdown-item menu-link" data-target="WiFi" href="#">WiFi</a></li>
@@ -3668,6 +3670,7 @@ function processReturnCmd(data) {
             // now we know modeller type, update footswitch stuff
             populateExternalFootswitches();
             populateInternalFootswitches();
+                     
             break;
 
         case 'GETSYNCCOMPLETE':
@@ -3682,7 +3685,7 @@ function processReturnCmd(data) {
                     // request all the stuff                            
                     sendWS({"CMD": "GETPRESETNAMES"});
                     sendWS({"CMD": "GETPARAMS"});   
-                    sendWS({"CMD": "GETPRESET"});                                   
+                    sendWS({"CMD": "GETPRESET"});   
                 }
             }
             break;
@@ -3790,6 +3793,9 @@ function processReturnCmd(data) {
             // save these for later use (after we get the preset details)
             preset_order_cfg = data['PRESET_ORDER'];
             preset_color_cfg = data['PRESET_COLORS'];
+            
+            // create Midi PC map
+            buildPCMap(data['PC_MAP']);
             break;   
         
         case 'GETPRESET':
@@ -4764,6 +4770,77 @@ function savePresetOrder() {
 
     sendWS({"CMD": "SETPRESETORDER", 
                 "PRESET_ORDER": presetOrder});
+}
+
+function buildPCMap(map) {
+    var pcmap_div = document.getElementById("pcmap-list");
+    
+    // Clear existing content to avoid duplicates
+    pcmap_div.innerHTML = "";
+
+    // Optional: Ensure the container supports rows properly
+    pcmap_div.style.display = "flex";
+    pcmap_div.style.flexDirection = "column";
+    pcmap_div.style.gap = "8px"; // nice spacing between rows
+
+    for (var pc = 0; pc <= 127; pc++) {
+        const row = document.createElement('div');
+        row.className = 'pcmap-row';
+        
+        // Create label
+        const label = document.createElement('label');
+        label.textContent = pc + ':';
+
+        // Create the <select> element
+        const select = document.createElement('select');
+        
+        for (let val = startPreset; val <= maxPresets; val++) {
+            const option = document.createElement('option');
+            option.value = val;
+            option.textContent = val;
+            select.appendChild(option);
+        }
+        
+        // set the value
+        select.value = map[pc];
+        
+        // Append label and select to the row
+        row.appendChild(label);
+        row.appendChild(select);
+        
+        // Append row to the main container
+        pcmap_div.appendChild(row);
+    }
+}
+
+function savePCMap() {
+    var pcMap = [];
+    var pcmap_div = document.getElementById("pcmap-list");
+    
+    const selects = pcmap_div.querySelectorAll('select');
+        selects.forEach((select, index) => {
+            pcMap.push(Number(select.value));
+    });
+  
+    console.log(pcMap);
+  
+    sendWS({"CMD": "SETPCMAP", "MAP": pcMap});
+}
+
+function resetPCMap() {
+    const pcmap_div = document.getElementById("pcmap-list");
+    
+    // Get all the <select> elements
+    const selects = pcmap_div.querySelectorAll("select");
+    
+    selects.forEach((select, index) => {
+        // Set the selected value to match the PC number
+        if (index > maxPresets) {
+            select.value = maxPresets;
+        } else {
+            select.value = index;
+        }
+    });
 }
 
 function onWiFiStationSelected() {
