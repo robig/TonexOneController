@@ -89,6 +89,65 @@
     color: var(--text-primary) !important;
 }
 
+/* Info icon styling */
+.info-icon {
+    display: inline-block;
+    cursor: help;
+    color: var(--accent-primary);
+    font-weight: bold;
+    margin-left: 4px;
+    font-size: 1.1em;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+.info-icon:hover {
+    opacity: 1;
+}
+
+/* Section icon styling */
+.section-icon {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+    color: var(--accent-primary);
+}
+
+/* Menu icon styling */
+.menu-icon {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+    opacity: 0.9;
+    height: 16px;
+    width: 16px;
+}
+
+.dropdown-item .menu-icon {
+    margin-right: 8px;
+    height: 14px;
+    width: 14px;
+}
+
+.nav-link:hover .menu-icon,
+.dropdown-item:hover .menu-icon {
+    opacity: 1;
+    transform: scale(1.05);
+    transition: all 0.2s ease;
+}
+
+/* Helper text styling */
+.form-text {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.875em;
+    color: var(--text-muted);
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
 .bg{
     background-color: var(--bg-primary);
 }

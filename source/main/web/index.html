@@ -1304,28 +1304,41 @@
 
         <div id="Bluetooth" class="content-section">
             <div class="col py-3 text-white">
-                <h5 class="selected_text">Bluetooth</h5>
+                <h5 class="selected_text">
+                    <svg class="section-icon" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+                        <path d="M6.854 4.854 4 7.707V4.5a.5.5 0 0 0-1 0v7a.5.5 0 0 0 1 0V8.293l2.854 2.853a.5.5 0 0 0 .707-.707L5.707 8l2.854-2.854a.5.5 0 0 0-.707-.707z"/>
+                    </svg>
+                    Bluetooth
+                </h5>
                 <p class="lead">
                     <div class="container">
-                        <label for="btmode" class="style3 style2">Bluetooth Mode</label>
+                        <label for="btmode" class="style3 style2">Bluetooth Mode 
+                            <span class="info-icon" title="Central: Connect to wireless transmitters (guitar systems). Peripheral: Act as a MIDI device for other controllers.">ⓘ</span>
+                        </label>
                         <select id="btmode" class="form-select select_style" name="btmode">
                             <option value="0" class="style6">Disabled</option>
                             <option value="1" class="style6" selected>Central</option>
                             <option value="2" class="style6">Peripheral</option>                                                    
-                        </select> 
+                        </select>
+                        <small class="form-text text-muted">Choose how this device connects via Bluetooth</small>
                     </div>
                     <br>
                     <div class="container">
                         <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" role="switch" value="on" id="mvavechoc" checked>
-                        <label class="form-check-label" for="mvavechoc">Chocolate Series</label>
+                        <label class="form-check-label" for="mvavechoc">Chocolate Series 
+                            <span class="info-icon" title="Enable support for Chocolate wireless guitar systems">ⓘ</span>
+                        </label>
                         </div>                            
                     </div>
                     <br>
                     <div class="container">
                         <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" role="switch" value="on" id="xvivemd1" checked>
-                        <label class="form-check-label" for="xvivemd1">X-Vive MD1</label>
+                        <label class="form-check-label" for="xvivemd1">X-Vive MD1 
+                            <span class="info-icon" title="Enable support for X-Vive MD1 wireless guitar system">ⓘ</span>
+                        </label>
                         </div> 
                     </div>
                     <br>
@@ -1333,20 +1346,27 @@
                     <div class="container">
                         <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" role="switch" value="on" id="custombte">
-                        <label class="form-check-label" for="custombte">Custom BT Device</label>
+                        <label class="form-check-label" for="custombte">Custom BT Device 
+                            <span class="info-icon" title="Enable connection to a custom Bluetooth device by name">ⓘ</span>
+                        </label>
                         </div> 
                     </div>
                     <br>
                     <div class="container">
+                        <label for="custombt" class="form-label">Custom Device Name</label>
                         <input type="text" id="custombt" name="custombt" class="form-control text_entry_style" maxlength="24" size="24" value="Enter Name">
+                        <small class="form-text text-muted">Enter the exact Bluetooth device name to connect to</small>
                     </div>
                     <br>
                     <br>
                     <div class="container">
                         <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" role="switch" value="on" id="btmidicc">
-                        <label class="form-check-label" for="btmidicc">Midi CC on BT</label>
-                        </div> 
+                        <label class="form-check-label" for="btmidicc">MIDI CC on BT 
+                            <span class="info-icon" title="Send MIDI Control Change messages over Bluetooth connection">ⓘ</span>
+                        </label>
+                        </div>
+                        <small class="form-text text-muted">Enable MIDI control messages via Bluetooth</small>
                     </div>
                     <br>
                     <br>
@@ -1359,17 +1379,28 @@
                     
         <div id="Midi" class="content-section">
             <div class="col py-3 text-white">
-                <h5 class="selected_text">Midi</h5>
+                <h5 class="selected_text">
+                    <svg class="section-icon" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                        <path d="M8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+                    </svg>
+                    MIDI
+                </h5>
                 <p class="lead">             
                     <div class="container">
                         <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" role="switch" value="on" id="midienabled">
-                        <label class="form-check-label" for="midienabled">Wired Midi</label>
-                        </div> 
+                        <label class="form-check-label" for="midienabled">Wired MIDI 
+                            <span class="info-icon" title="Enable MIDI communication via physical MIDI ports (DIN or USB)">ⓘ</span>
+                        </label>
+                        </div>
+                        <small class="form-text text-muted">Enable hardware MIDI connections</small>
                     </div>
                     <br>
                     <div class="container">
-                        <label class="form-check-label" for="midichannel">Midi Channel</label>
+                        <label class="form-check-label" for="midichannel">MIDI Channel 
+                            <span class="info-icon" title="Select which MIDI channel (1-16) to send and receive messages on">ⓘ</span>
+                        </label>
                         <select class="form-select select_style" id="midichannel">
                         <option value="1" selected>1</option>
                         <option value="2">2</option>
@@ -1390,7 +1421,7 @@
                         </select>  
                     </div>
                     <div class="container">
-                        This is a test
+                        
                     </div>
                     <br>
                     <br>
@@ -1987,19 +2018,30 @@
 
         <div id="WiFi" class="content-section">
             <div class="col py-3 text-white">
-                <h5 class="selected_text">WiFi</h5>
+                <h5 class="selected_text">
+                    <svg class="section-icon" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M15.384 6.115a.485.485 0 0 0-.047-.736A12.444 12.444 0 0 0 8 3C5.259 3 2.723 3.882.663 5.379a.485.485 0 0 0-.048.736.518.518 0 0 0 .668.05A11.448 11.448 0 0 1 8 4c2.507 0 4.827.802 6.716 2.164.205.148.49.13.668-.049z"/>
+                        <path d="M13.229 8.271a.482.482 0 0 0-.063-.745A9.455 9.455 0 0 0 8 6c-1.905 0-3.68.56-5.166 1.526a.48.48 0 0 0-.063.745.525.525 0 0 0 .652.065A8.46 8.46 0 0 1 8 7a8.46 8.46 0 0 1 4.576 1.336c.206.132.48.108.653-.065zm-2.183 2.183c.226-.226.185-.605-.1-.75A6.473 6.473 0 0 0 8 9c-1.06 0-2.062.254-2.946.704-.285.145-.326.524-.1.75l.015.015c.16.16.407.19.611.09A5.478 5.478 0 0 1 8 10c.868 0 1.69.201 2.42.56.203.1.45.07.61-.091l.016-.015zM9.06 12.44c.196-.196.198-.52-.04-.66A1.99 1.99 0 0 0 8 11.5a1.99 1.99 0 0 0-1.02.28c-.238.14-.236.464-.04.66l.706.706a.5.5 0 0 0 .707 0l.707-.707z"/>
+                    </svg>
+                    WiFi
+                </h5>
                 <p class="lead">
                     <div class="container">
-                        <label class="form-check-label" for="wifimode">WiFi Mode</label>
+                        <label class="form-check-label" for="wifimode">WiFi Mode 
+                            <span class="info-icon" title="Access Point: Create a WiFi network. Station: Connect to existing WiFi. Timed: Auto-disable after connection.">ⓘ</span>
+                        </label>
                         <select class="form-select select_style" id="wifimode" onChange="onWiFiStationSelected()">
                             <option value="0" class="style6" selected>Access Point Timed</option>
                             <option value="1" class="style6">Station</option>
                             <option value="2" class="style6">Access Point</option>     
-                        </select>                           
+                        </select>
+                        <small class="form-text text-muted">Choose how the device connects to WiFi networks</small>
                     </div>
                     <br>
                     <div class="container">
-                        <label class="form-check-label" for="wifitxpower">WiFi Transmit Power</label>
+                        <label class="form-check-label" for="wifitxpower">WiFi Transmit Power 
+                            <span class="info-icon" title="Lower power = better battery life but shorter range. Higher power = longer range but more battery drain.">ⓘ</span>
+                        </label>
                         <select class="form-select select_style" id="wifitxpower">
                             <option value="0" class="style6" selected>25%</option>
                             <option value="1" class="style6">50%</option>
@@ -2013,18 +2055,25 @@
                     </div>
                     <br>
                     <div class="container">
-                        <label class="form-check-label" for="wifiname">WiFi SSID</label>
+                        <label class="form-check-label" for="wifiname">WiFi SSID 
+                            <span class="info-icon" title="The name of your WiFi network">ⓘ</span>
+                        </label>
                         <input type="text" id="wifiname" name="wifiname" class="form-control text_entry_style" maxlength="40" size="40" value="WiFi SSID">
                     </div>
                     <br>
                     <div class="container">
-                        <label class="form-check-label" for="wifipassword">WiFi Password</label>
+                        <label class="form-check-label" for="wifipassword">WiFi Password 
+                            <span class="info-icon" title="Password for the WiFi network">ⓘ</span>
+                        </label>
                         <input type="password" id="wifipassword" name="wifipassword" class="form-control text_entry_style" maxlength="40" size="40" value="WiFi Password">
                     </div>
                     <br>
                     <div class="container">
-                        <label class="form-check-label" for="mdnsname">mDNS Name</label>
+                        <label class="form-check-label" for="mdnsname">mDNS Name 
+                            <span class="info-icon" title="Network name for easy access (e.g., http://tonex.local)">ⓘ</span>
+                        </label>
                         <input type="text" id="mdnsname" name="mdnsname" class="form-control text_entry_style" maxlength="32" size="32" value="tonex">
+                        <small class="form-text text-muted">Access device at http://[name].local on your network</small>
                     </div>                
                     <br>
                     <br>
@@ -2037,17 +2086,27 @@
         
         <div id="Misc" class="content-section">
             <div class="col py-3 text-white">
-            <h5 class="selected_text">Miscellaneous</h5>
+            <h5 class="selected_text">
+                <svg class="section-icon" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/>
+                </svg>
+                Miscellaneous
+            </h5>
                 <p class="lead">                         
                     <div class="container">
                         <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" role="switch" value="on" id="togglebypass">
-                        <label class="form-check-label" for="togglebypass">Toggle Bypass</label>
-                        </div> 
+                        <label class="form-check-label" for="togglebypass">Toggle Bypass 
+                            <span class="info-icon" title="Enable toggle mode for bypass (press once to enable, press again to disable)">ⓘ</span>
+                        </label>
+                        </div>
+                        <small class="form-text text-muted">Switch between toggle and momentary bypass modes</small>
                     </div>
                     <br>
                     <div class="container">
-                        <label class="form-check-label" for="screenrot">Screen Rotation</label>
+                        <label class="form-check-label" for="screenrot">Screen Rotation 
+                            <span class="info-icon" title="Rotate the display 180 degrees for different mounting orientations">ⓘ</span>
+                        </label>
                         <select class="form-select select_style" id="screenrot">
                             <option value="0" class="style6" selected>0 degrees</option>
                             <option value="1" class="style6">180 degrees</option>
@@ -2057,12 +2116,16 @@
                     <div class="container">
                         <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" role="switch" value="on" id="looparound">
-                        <label class="form-check-label" for="looparound">Preset/Bank switch loop</label>
+                        <label class="form-check-label" for="looparound">Preset/Bank Switch Loop 
+                            <span class="info-icon" title="When reaching the last preset/bank, loop back to the first (and vice versa)">ⓘ</span>
+                        </label>
                         </div> 
                     </div>
                     <br>
                     <div class="container">
-                        <label class="form-check-label" for="presetslot">Changing preset saves to slot:</label>
+                        <label class="form-check-label" for="presetslot">Changing Preset Saves to Slot 
+                            <span class="info-icon" title="Choose which preset slot receives changes when you modify settings">ⓘ</span>
+                        </label>
                         <select class="form-select select_style" id="presetslot">
                             <option value="0" class="style6" >Current slot</option>
                             <option value="1" class="style6">Slot A (Dual mode)</option>
@@ -2074,7 +2137,9 @@
                     <div class="container">
                         <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" role="switch" value="off" id="hitchsense">
-                        <label class="form-check-label" for="hitchsense">High Touch Sensitivity</label>
+                        <label class="form-check-label" for="hitchsense">High Touch Sensitivity 
+                            <span class="info-icon" title="Increase touchscreen sensitivity for easier operation (may cause accidental touches)">ⓘ</span>
+                        </label>
                         </div> 
                     </div>
                     <br>

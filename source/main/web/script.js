@@ -810,36 +810,48 @@ let throttleTimeout = null;
 const DEVICE_MENUS = {
     tonex: `
         <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Amp</a>
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                <img src="img/effect_icon_amp_on.png" class="menu-icon" alt="">
+                Amp
+            </a>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item menu-link" data-target="Amplifier" href="#">Amplifier</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Cabinet" href="#">Cabinet</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Amplifier" href="#"><img src="img/effect_icon_amp_on.png" class="menu-icon" alt=""> Amplifier</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Cabinet" href="#"><img src="img/effect_icon_cab_on.png" class="menu-icon" alt=""> Cabinet</a></li>
             </ul>
         </li>
         <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Effects</a>
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                <img src="img/effect_icon_mod_on_chorus.png" class="menu-icon" alt="">
+                Effects
+            </a>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item menu-link" data-target="NoiseGate" href="#">Gate</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Compressor" href="#">Compressor</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Equalisation" href="#">EQ</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Reverb" href="#">Reverb</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Modulation" href="#">Modulation</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Delay" href="#">Delay</a></li>
+                <li><a class="dropdown-item menu-link" data-target="NoiseGate" href="#"><img src="img/effect_icon_gate_on.png" class="menu-icon" alt=""> Gate</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Compressor" href="#"><img src="img/effect_icon_comp_on.png" class="menu-icon" alt=""> Compressor</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Equalisation" href="#"><img src="img/effect_icon_eq.png" class="menu-icon" alt=""> EQ</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Reverb" href="#"><img src="img/effect_icon_reverb_on.png" class="menu-icon" alt=""> Reverb</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Modulation" href="#"><img src="img/effect_icon_mod_on_chorus.png" class="menu-icon" alt=""> Modulation</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Delay" href="#"><img src="img/effect_icon_delay_on_d.png" class="menu-icon" alt=""> Delay</a></li>
             </ul>
         </li>
         <li class="nav-item">
-            <a class="nav-link menu-link" data-target="Global" href="#">Globals</a>
+            <a class="nav-link menu-link" data-target="Global" href="#">
+                <svg class="menu-icon" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/><path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319z"/></svg>
+                Globals
+            </a>
         </li>
         <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Config</a>
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                <svg class="menu-icon" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+                Config
+            </a>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item menu-link" data-target="Presets" href="#">Preset Map</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Bluetooth" href="#">Bluetooth</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Midi" href="#">Midi</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Internal" href="#">Direct FS</a></li>
-                <li><a class="dropdown-item menu-link" data-target="External" href="#">External FS</a></li>
-                <li><a class="dropdown-item menu-link" data-target="WiFi" href="#">WiFi</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Misc" href="#">Misc</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Presets" href="#"><svg class="menu-icon" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3z"/></svg> Preset Map</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Bluetooth" href="#"><svg class="menu-icon" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/><path d="M6.854 4.854 4 7.707V4.5a.5.5 0 0 0-1 0v7a.5.5 0 0 0 1 0V8.293l2.854 2.853a.5.5 0 0 0 .707-.707L5.707 8l2.854-2.854a.5.5 0 0 0-.707-.707z"/></svg> Bluetooth</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Midi" href="#"><svg class="menu-icon" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg> MIDI</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Internal" href="#"><svg class="menu-icon" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/><path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319z"/></svg> Direct FS</a></li>
+                <li><a class="dropdown-item menu-link" data-target="External" href="#"><svg class="menu-icon" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M6 3.5A1.5 1.5 0 0 1 7.5 2h1A1.5 1.5 0 0 1 10 3.5v1A1.5 1.5 0 0 1 8.5 6v1H14a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0v-1A.5.5 0 0 1 2 7h5.5V6A1.5 1.5 0 0 1 6 4.5v-1z"/></svg> External FS</a></li>
+                <li><a class="dropdown-item menu-link" data-target="WiFi" href="#"><svg class="menu-icon" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M15.384 6.115a.485.485 0 0 0-.047-.736A12.444 12.444 0 0 0 8 3C5.259 3 2.723 3.882.663 5.379a.485.485 0 0 0-.048.736.518.518 0 0 0 .668.05A11.448 11.448 0 0 1 8 4c2.507 0 4.827.802 6.716 2.164.205.148.49.13.668-.049z"/><path d="M13.229 8.271a.482.482 0 0 0-.063-.745A9.455 9.455 0 0 0 8 6c-1.905 0-3.68.56-5.166 1.526a.48.48 0 0 0-.063.745.525.525 0 0 0 .652.065A8.46 8.46 0 0 1 8 7a8.46 8.46 0 0 1 4.576 1.336c.206.132.48.108.653-.065zm-2.183 2.183c.226-.226.185-.605-.1-.75A6.473 6.473 0 0 0 8 9c-1.06 0-2.062.254-2.946.704-.285.145-.326.524-.1.75l.015.015c.16.16.407.19.611.09A5.478 5.478 0 0 1 8 10c.868 0 1.69.201 2.42.56.203.1.45.07.61-.091l.016-.015zM9.06 12.44c.196-.196.198-.52-.04-.66A1.99 1.99 0 0 0 8 11.5a1.99 1.99 0 0 0-1.02.28c-.238.14-.236.464-.04.66l.706.706a.5.5 0 0 0 .707 0l.707-.707z"/></svg> WiFi</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Misc" href="#"><svg class="menu-icon" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/><path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319z"/></svg> Misc</a></li>
             </ul>
         </li>
     `,
