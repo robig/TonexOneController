@@ -934,6 +934,42 @@ void UI_HighlightElement(ui_element_t element)
 }
 
 /****************************************************************************
+* NAME:        UI_UpdateMixBar
+* DESCRIPTION: Update mix progress bar for delay/reverb effects
+* PARAMETERS:  element - UI element (show bar only for delay/reverb)
+*              mix_value - Mix value 0.0-1.0 (converted to 0-100%)
+* RETURN:      none
+* NOTES:       Shows bar at bottom of screen for delay/reverb, hides for others
+****************************************************************************/
+void UI_UpdateMixBar(ui_element_t element, float mix_value)
+{
+#if CONFIG_TONEX_CONTROLLER_HAS_DISPLAY
+    // Take LVGL mutex
+    if (xSemaphoreTakeRecursive(lvgl_mux, portMAX_DELAY) == pdTRUE)
+    {
+        // Show bar only for delay and reverb
+        if (element == UI_ELEMENT_DELAY || element == UI_ELEMENT_REVERB) {
+            // Convert 0.0-1.0 to 0-100 percentage
+            int32_t percentage = (int32_t)(mix_value * 100.0f);
+            if (percentage < 0) percentage = 0;
+            if (percentage > 100) percentage = 100;
+            
+            lv_bar_set_value(objects.ui_mix_bar, percentage, LV_ANIM_OFF);
+            lv_obj_clear_flag(objects.ui_mix_bar, LV_OBJ_FLAG_HIDDEN);
+            
+            ESP_LOGI(TAG, "Mix bar updated: %d%%", (int)percentage);
+        } else {
+            // Hide bar for other elements
+            lv_obj_add_flag(objects.ui_mix_bar, LV_OBJ_FLAG_HIDDEN);
+        }
+        
+        // Release LVGL mutex
+        xSemaphoreGiveRecursive(lvgl_mux);
+    }
+#endif
+}
+
+/****************************************************************************
 * NAME:        
 * DESCRIPTION: 
 * PARAMETERS:  

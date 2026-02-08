@@ -64,6 +64,7 @@ void UI_SetPresetDescription(char* text);
 void UI_RefreshParameterValues(void);
 void UI_ShowToast(char* text);
 void UI_HighlightElement(ui_element_t element);
+void UI_UpdateMixBar(ui_element_t element, float mix_value);
 
 #ifdef __cplusplus
 } /*extern "C"*/

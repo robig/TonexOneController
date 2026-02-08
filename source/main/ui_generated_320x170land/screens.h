@@ -27,6 +27,7 @@ typedef struct _objects_t {
     lv_obj_t *ui_bpm;
     lv_obj_t *bottom_container;
     lv_obj_t *ui_preset_heading_label2;
+    lv_obj_t *ui_mix_bar;
 } objects_t;
 
 extern objects_t objects;

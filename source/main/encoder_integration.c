@@ -33,6 +33,8 @@ static const char *TAG = "encoder_integration";
 #ifdef ENCODER_MODE_UI_NAVIGATION
 #include "tonex_params.h"
 #include "usb_comms.h"
+#include "display.h"
+#include "esp_timer.h"
 
 // UI navigation state
 typedef enum {
@@ -55,6 +57,14 @@ static uint8_t compressor_state = 0;
 static uint8_t modulation_state = 0;
 static uint8_t delay_state = 0;
 static uint8_t reverb_state = 0;
+
+// Track mix values for delay/reverb (0-100 range)
+static float delay_mix = 50.0f;
+static float reverb_mix = 50.0f;
+
+// Track last encoder change time to prevent conflicts with parameter updates
+static int64_t last_encoder_change_time = 0;
+#define ENCODER_UPDATE_LOCKOUT_MS 500  // Ignore external updates for 500ms after encoder change
 #endif
 
 
@@ -116,29 +126,67 @@ static void encoder_rotation_handler(encoder_direction_t direction)
             break;
             
         case UI_NAV_DELAY:
-            // Directional control: CW=ON, CCW=OFF
-            if (direction == ENCODER_DIRECTION_CW && !delay_state) {
+            // Auto-enable delay if it's off
+            if (!delay_state) {
                 delay_state = 1;
-                ESP_LOGI(TAG, "Encoder - Turn delay ON");
+                ESP_LOGI(TAG, "Encoder - Auto-enable delay");
                 usb_modify_parameter(TONEX_PARAM_DELAY_ENABLE, 1.0f);
-            } else if (direction == ENCODER_DIRECTION_CCW && delay_state) {
-                delay_state = 0;
-                ESP_LOGI(TAG, "Encoder - Turn delay OFF");
-                usb_modify_parameter(TONEX_PARAM_DELAY_ENABLE, 0.0f);
             }
+            
+            // Adjust delay mix value (0-100 range)
+            if (direction == ENCODER_DIRECTION_CW) {
+                delay_mix += 5.0f;  // Increase by 5
+                if (delay_mix > 100.0f) delay_mix = 100.0f;
+            } else {
+                delay_mix -= 5.0f;  // Decrease by 5
+                if (delay_mix < 0.0f) delay_mix = 0.0f;
+            }
+            
+            // Mark time of encoder change to prevent external update conflicts
+            last_encoder_change_time = esp_timer_get_time();
+            
+            ESP_LOGI(TAG, "Encoder - Set delay mix: %.0f%%", delay_mix);
+            
+            // Update both delay types (Digital and Tape) - the active one will take effect
+            usb_modify_parameter(TONEX_PARAM_DELAY_DIGITAL_MIX, delay_mix);
+            usb_modify_parameter(TONEX_PARAM_DELAY_TAPE_MIX, delay_mix);
+            
+            // Update progress bar (convert 0-100 to 0.0-1.0 for display)
+            UI_UpdateMixBar(UI_ELEMENT_DELAY, delay_mix / 100.0f);
             break;
             
         case UI_NAV_REVERB:
-            // Directional control: CW=ON, CCW=OFF
-            if (direction == ENCODER_DIRECTION_CW && !reverb_state) {
+            // Auto-enable reverb if it's off
+            if (!reverb_state) {
                 reverb_state = 1;
-                ESP_LOGI(TAG, "Encoder - Turn reverb ON");
+                ESP_LOGI(TAG, "Encoder - Auto-enable reverb");
                 usb_modify_parameter(TONEX_PARAM_REVERB_ENABLE, 1.0f);
-            } else if (direction == ENCODER_DIRECTION_CCW && reverb_state) {
-                reverb_state = 0;
-                ESP_LOGI(TAG, "Encoder - Turn reverb OFF");
-                usb_modify_parameter(TONEX_PARAM_REVERB_ENABLE, 0.0f);
             }
+            
+            // Adjust reverb mix value (0-100 range)
+            if (direction == ENCODER_DIRECTION_CW) {
+                reverb_mix += 5.0f;  // Increase by 5
+                if (reverb_mix > 100.0f) reverb_mix = 100.0f;
+            } else {
+                reverb_mix -= 5.0f;  // Decrease by 5
+                if (reverb_mix < 0.0f) reverb_mix = 0.0f;
+            }
+            
+            // Mark time of encoder change to prevent external update conflicts
+            last_encoder_change_time = esp_timer_get_time();
+            
+            ESP_LOGI(TAG, "Encoder - Set reverb mix: %.0f%%", reverb_mix);
+            
+            // Update all reverb types - the active one will take effect
+            usb_modify_parameter(TONEX_PARAM_REVERB_SPRING1_MIX, reverb_mix);
+            usb_modify_parameter(TONEX_PARAM_REVERB_SPRING2_MIX, reverb_mix);
+            usb_modify_parameter(TONEX_PARAM_REVERB_SPRING3_MIX, reverb_mix);
+            usb_modify_parameter(TONEX_PARAM_REVERB_SPRING4_MIX, reverb_mix);
+            usb_modify_parameter(TONEX_PARAM_REVERB_ROOM_MIX, reverb_mix);
+            usb_modify_parameter(TONEX_PARAM_REVERB_PLATE_MIX, reverb_mix);
+            
+            // Update progress bar (convert 0-100 to 0.0-1.0 for display)
+            UI_UpdateMixBar(UI_ELEMENT_REVERB, reverb_mix / 100.0f);
             break;
             
         default:
@@ -176,6 +224,16 @@ static void encoder_button_handler(encoder_button_state_t state)
         
         // Highlight selected element on display
         control_request_ui_highlight(current_nav_element);
+        
+        // Update mix bar for delay/reverb (convert 0-100 to 0.0-1.0 for display)
+        if (current_nav_element == UI_NAV_DELAY) {
+            UI_UpdateMixBar(UI_ELEMENT_DELAY, delay_mix / 100.0f);
+        } else if (current_nav_element == UI_NAV_REVERB) {
+            UI_UpdateMixBar(UI_ELEMENT_REVERB, reverb_mix / 100.0f);
+        } else {
+            // Hide mix bar for other elements
+            UI_UpdateMixBar(UI_ELEMENT_PRESET, 0.0f);
+        }
 #else
         // Tap Tempo mode - button triggers tap tempo
         ESP_LOGI(TAG, "Encoder button pressed - Tap tempo");

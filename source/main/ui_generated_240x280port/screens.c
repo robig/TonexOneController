@@ -251,21 +251,30 @@ void create_screen_screen1() {
                             // ui_PresetHeadingLabel2
                             lv_obj_t *obj = lv_label_create(parent_obj);
                             objects.ui_preset_heading_label2 = obj;
-                            lv_obj_set_pos(obj, 1, 1);
-                            lv_obj_set_size(obj, 216, 128);
-                            lv_label_set_long_mode(obj, LV_LABEL_LONG_DOT);
+                            lv_obj_set_pos(obj, 0, 0);
+                            lv_obj_set_size(obj, 228, 141);
                             lv_obj_clear_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
-                            lv_obj_set_style_text_font(obj, &lv_font_montserrat_30, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_font(obj, &lv_font_montserrat_48, LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-                            lv_label_set_text(obj, "Preset Name");
+                            lv_label_set_text(obj, "?");
                         }
                     }
+                }
+                {
+                    // ui_MixBar - Progress bar for delay/reverb mix
+                    lv_obj_t *obj = lv_bar_create(parent_obj);
+                    objects.ui_mix_bar = obj;
+                    lv_obj_set_pos(obj, 6, 273);
+                    lv_obj_set_size(obj, 228, 5);
+                    lv_bar_set_range(obj, 0, 100);
+                    lv_bar_set_value(obj, 0, LV_ANIM_OFF);
+                    lv_obj_set_style_bg_color(obj, lv_color_hex(0xff333333), LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_bg_color(obj, lv_color_hex(0xfffb9230), LV_PART_INDICATOR | LV_STATE_DEFAULT);
+                    lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN);
                 }
             }
         }
     }
-    
-    tick_screen_screen1();
 }
 
 void tick_screen_screen1() {

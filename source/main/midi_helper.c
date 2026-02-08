@@ -200,6 +200,12 @@ uint8_t midi_helper_process_incoming_data(uint8_t* data, uint8_t length, uint8_t
                 {
                     // load the mapped value for this program change value
                     uint8_t map_val = control_get_pc_map()[*ptr];
+                    
+                    // Convert from 1-based (web UI display) to 0-based (internal index)
+                    // Web UI shows presets as 1-20, but internal system uses 0-19
+                    if (map_val > 0) {
+                        map_val--;
+                    }
 
                     // set preset
                     control_request_preset_index(map_val);

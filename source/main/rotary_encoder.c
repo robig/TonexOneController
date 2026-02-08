@@ -26,7 +26,7 @@ limitations under the License.
 
 static const char *TAG = "rotary_encoder";
 
-#define DEBOUNCE_TIME_US 15000  // Increased to reduce double-triggering
+#define DEBOUNCE_TIME_US 5000   // Reduced for better responsiveness
 #define BUTTON_DEBOUNCE_TIME_US 50000
 
 typedef struct {
@@ -39,6 +39,7 @@ typedef struct {
     int64_t last_rotation_time;
     int64_t last_button_time;
     uint8_t button_state;
+    int8_t last_direction;  // Track last direction to prevent double-triggering
 } encoder_state_t;
 
 static encoder_state_t encoder_state = {0};
@@ -68,16 +69,25 @@ static void IRAM_ATTR encoder_clk_isr_handler(void* arg)
     
     encoder_event_t event = {0};
     event.type = EVENT_TYPE_ROTATION;
+    int8_t direction = 0;
     
-    // Full quadrature decoding for encoders with common ground
-    if (sum == 0b0010 || sum == 0b1011 || sum == 0b1101 || sum == 0b0100) {
-        event.value = ENCODER_DIRECTION_CW;
+    // Simplified quadrature decoding - only trigger on specific transitions
+    // This ensures one event per detent (click)
+    if (sum == 0b1101 || sum == 0b0100) {
+        direction = ENCODER_DIRECTION_CW;
+    } else if (sum == 0b1110 || sum == 0b1000) {
+        direction = ENCODER_DIRECTION_CCW;
+    }
+    
+    // Only send event if direction changed or is new
+    if (direction != 0 && direction != encoder_state.last_direction) {
+        event.value = direction;
         xQueueSendFromISR(encoder_event_queue, &event, NULL);
         encoder_state.last_rotation_time = now;
-    } else if (sum == 0b0001 || sum == 0b0111 || sum == 0b1110 || sum == 0b1000) {
-        event.value = ENCODER_DIRECTION_CCW;
-        xQueueSendFromISR(encoder_event_queue, &event, NULL);
-        encoder_state.last_rotation_time = now;
+        encoder_state.last_direction = direction;
+    } else if (direction == 0) {
+        // Reset direction tracking when encoder is at rest
+        encoder_state.last_direction = 0;
     }
     
     encoder_state.last_encoded = encoded;
@@ -141,6 +151,7 @@ void rotary_encoder_init(int clk_gpio, int dt_gpio, int sw_gpio,
     encoder_state.last_rotation_time = 0;
     encoder_state.last_button_time = 0;
     encoder_state.button_state = ENCODER_BUTTON_RELEASED;
+    encoder_state.last_direction = 0;
     
     encoder_event_queue = xQueueCreate(10, sizeof(encoder_event_t));
     

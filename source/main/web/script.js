@@ -826,11 +826,11 @@ const DEVICE_MENUS = {
             </a>
             <ul class="dropdown-menu">
                 <li><a class="dropdown-item menu-link" data-target="NoiseGate" href="#"><img src="img/effect_icon_gate_on.png" class="menu-icon" alt=""> Gate</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Compressor" href="#"><img src="img/effect_icon_comp_on.png" class="menu-icon" alt=""> Compressor</a></li>
                 <li><a class="dropdown-item menu-link" data-target="Equalisation" href="#"><img src="img/effect_icon_eq.png" class="menu-icon" alt=""> EQ</a></li>
-                <li><a class="dropdown-item menu-link" data-target="Reverb" href="#"><img src="img/effect_icon_reverb_on.png" class="menu-icon" alt=""> Reverb</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Compressor" href="#"><img src="img/effect_icon_comp_on.png" class="menu-icon" alt=""> Compressor</a></li>
                 <li><a class="dropdown-item menu-link" data-target="Modulation" href="#"><img src="img/effect_icon_mod_on_chorus.png" class="menu-icon" alt=""> Modulation</a></li>
                 <li><a class="dropdown-item menu-link" data-target="Delay" href="#"><img src="img/effect_icon_delay_on_d.png" class="menu-icon" alt=""> Delay</a></li>
+                <li><a class="dropdown-item menu-link" data-target="Reverb" href="#"><img src="img/effect_icon_reverb_on.png" class="menu-icon" alt=""> Reverb</a></li>
             </ul>
         </li>
         <li class="nav-item">
@@ -1609,7 +1609,42 @@ function processReturnCmd(data) {
     switch (data['CMD'])
     {
         case 'GETPARAMS':
-            console.log("Got Params");
+            console.log("Got Params - Processing parameter updates:");
+            
+            // Log key effect states and mix values for debugging
+            for (var key in data['PARAMS']) {
+                var value = data['PARAMS'][key]['Val'];
+                var paramKey = parseInt(key);
+                
+                // Log effect enable states
+                if (paramKey === TONEX_PARAM_COMP_ENABLE) {
+                    console.log(`  Compressor Enable: ${value ? 'ON' : 'OFF'}`);
+                } else if (paramKey === TONEX_PARAM_MODULATION_ENABLE) {
+                    console.log(`  Modulation Enable: ${value ? 'ON' : 'OFF'}`);
+                } else if (paramKey === TONEX_PARAM_DELAY_ENABLE) {
+                    console.log(`  Delay Enable: ${value ? 'ON' : 'OFF'}`);
+                } else if (paramKey === TONEX_PARAM_REVERB_ENABLE) {
+                    console.log(`  Reverb Enable: ${value ? 'ON' : 'OFF'}`);
+                }
+                // Log mix values (already in 0-100 range)
+                else if (paramKey === TONEX_PARAM_DELAY_DIGITAL_MIX) {
+                    console.log(`  Delay Digital Mix: ${Math.round(value)}%`);
+                } else if (paramKey === TONEX_PARAM_DELAY_TAPE_MIX) {
+                    console.log(`  Delay Tape Mix: ${Math.round(value)}%`);
+                } else if (paramKey === TONEX_PARAM_REVERB_SPRING1_MIX) {
+                    console.log(`  Reverb Spring1 Mix: ${Math.round(value)}%`);
+                } else if (paramKey === TONEX_PARAM_REVERB_SPRING2_MIX) {
+                    console.log(`  Reverb Spring2 Mix: ${Math.round(value)}%`);
+                } else if (paramKey === TONEX_PARAM_REVERB_SPRING3_MIX) {
+                    console.log(`  Reverb Spring3 Mix: ${Math.round(value)}%`);
+                } else if (paramKey === TONEX_PARAM_REVERB_SPRING4_MIX) {
+                    console.log(`  Reverb Spring4 Mix: ${Math.round(value)}%`);
+                } else if (paramKey === TONEX_PARAM_REVERB_ROOM_MIX) {
+                    console.log(`  Reverb Room Mix: ${Math.round(value)}%`);
+                } else if (paramKey === TONEX_PARAM_REVERB_PLATE_MIX) {
+                    console.log(`  Reverb Plate Mix: ${Math.round(value)}%`);
+                }
+            }
 
             switch (modellerType)
             {
@@ -4874,34 +4909,58 @@ function updateEffectsChainIcons() {
         case AMP_MODELLER_TONEX:
         default:
         {    
-            const icons = [
-                'gate', 'eq', 'amp', 'cab',
-                'comp', 'mod', 'dly', 'rvb'
-            ];
-            icons.forEach(name => {
+            const iconMap = {
+                'gate': 'NoiseGate',
+                'eq': 'Equalisation',
+                'amp': 'Amplifier',
+                'cab': 'Cabinet',
+                'comp': 'Compressor',
+                'mod': 'Modulation',
+                'dly': 'Delay',
+                'rvb': 'Reverb'
+            };
+            Object.keys(iconMap).forEach(name => {
                 const img = document.createElement('img');
                 img.id = `fx_image_${name}`;
+                img.className = 'fx-icon-clickable';
+                img.setAttribute('data-target', iconMap[name]);
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function() {
+                    const targetSection = this.getAttribute('data-target');
+                    if (targetSection) {
+                        navigateToSection(targetSection);
+                    }
+                });
                 container.appendChild(img);
             });
         } break;
 
         case AMP_MODELLER_VALETON_GP5: 
         {
-            const icons = [
-                'nr', 
-                'pre',
-                'dst',
-                'amp',  
-                'cab', 
-                'eq',
-                'mod',
-                'dly',
-                'rvb', 
-                'ns',  
-            ];
-            icons.forEach(name => {
+            const iconMap = {
+                'nr': 'ValNR',
+                'pre': 'ValPre',
+                'dst': 'ValDst',
+                'amp': 'ValAmp',
+                'cab': 'ValCab',
+                'eq': 'ValEQ',
+                'mod': 'ValMod',
+                'dly': 'ValDly',
+                'rvb': 'ValRvb',
+                'ns': 'ValNS'
+            };
+            Object.keys(iconMap).forEach(name => {
                 const img = document.createElement('img');
                 img.id = `fx_image_${name}`;
+                img.className = 'fx-icon-clickable';
+                img.setAttribute('data-target', iconMap[name]);
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function() {
+                    const targetSection = this.getAttribute('data-target');
+                    if (targetSection) {
+                        navigateToSection(targetSection);
+                    }
+                });
                 container.appendChild(img);
             });
         } break;
