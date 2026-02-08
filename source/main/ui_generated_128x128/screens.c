@@ -211,7 +211,7 @@ void create_screen_screen1() {
                     lv_obj_t *obj = lv_label_create(parent_obj);
                     objects.ui_bpm = obj;
                     lv_obj_set_pos(obj, 90, 36);
-                    lv_obj_set_size(obj, 38, LV_SIZE_CONTENT);
+                    lv_obj_set_size(obj, 48, LV_SIZE_CONTENT);
                     lv_obj_clear_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_16, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xffffffff), LV_PART_MAIN | LV_STATE_DEFAULT);

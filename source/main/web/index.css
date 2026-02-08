@@ -362,7 +362,7 @@ input[type=range]:focus::-webkit-slider-runnable-track {
 /* Create an active/current "tab button" class */
 .fxtab button.active {
   background-color: var(--accent-hover);
-  color: var(--accent-primary);
+  color: var(--text-primary);
 }
 
 /* Style the tab content */

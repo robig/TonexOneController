@@ -26,7 +26,7 @@ limitations under the License.
 
 static const char *TAG = "rotary_encoder";
 
-#define DEBOUNCE_TIME_US 10000
+#define DEBOUNCE_TIME_US 15000  // Increased to reduce double-triggering
 #define BUTTON_DEBOUNCE_TIME_US 50000
 
 typedef struct {

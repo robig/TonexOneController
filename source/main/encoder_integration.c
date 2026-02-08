@@ -47,16 +47,14 @@ typedef enum {
 
 static ui_nav_element_t current_nav_element = UI_NAV_PRESET;
 
-// Helper to get current parameter value (simplified - would need actual implementation)
-static float get_current_bpm(void) {
-    // TODO: Get actual BPM value from modeller
-    return 120.0f; // Default for now
-}
+// Track current BPM value locally (initialized to reasonable default)
+static float current_bpm = 120.0f;
 
-static float get_parameter_value(uint16_t param_index) {
-    // TODO: Implement parameter value retrieval
-    return 0.0f;
-}
+// Track effect states locally (0 = off, 1 = on)
+static uint8_t compressor_state = 0;
+static uint8_t modulation_state = 0;
+static uint8_t delay_state = 0;
+static uint8_t reverb_state = 0;
 #endif
 
 
@@ -77,55 +75,69 @@ static void encoder_rotation_handler(encoder_direction_t direction)
             
         case UI_NAV_TEMPO:
             // Adjust BPM by ±1
-            {
-                float current_bpm = get_current_bpm();
-                float new_bpm = (direction == ENCODER_DIRECTION_CW) ? current_bpm + 1.0f : current_bpm - 1.0f;
-                // Clamp BPM to reasonable range (40-300)
-                if (new_bpm < 40.0f) new_bpm = 40.0f;
-                if (new_bpm > 300.0f) new_bpm = 300.0f;
-                
-                ESP_LOGI(TAG, "Encoder - Set tempo: %.0f BPM", new_bpm);
-                usb_modify_parameter(TONEX_GLOBAL_BPM, new_bpm);
+            if (direction == ENCODER_DIRECTION_CW) {
+                current_bpm += 1.0f;
+            } else {
+                current_bpm -= 1.0f;
             }
+            
+            // Clamp BPM to reasonable range (40-300)
+            if (current_bpm < 40.0f) current_bpm = 40.0f;
+            if (current_bpm > 300.0f) current_bpm = 300.0f;
+            
+            ESP_LOGI(TAG, "Encoder - Set tempo: %.0f BPM", current_bpm);
+            usb_modify_parameter(TONEX_GLOBAL_BPM, current_bpm);
             break;
             
         case UI_NAV_COMPRESSOR:
-            // Toggle compressor on/off
-            {
-                float current_val = get_parameter_value(TONEX_PARAM_COMP_ENABLE);
-                float new_val = (current_val > 0.5f) ? 0.0f : 1.0f;
-                ESP_LOGI(TAG, "Encoder - Toggle compressor: %s", (new_val > 0.5f) ? "ON" : "OFF");
-                usb_modify_parameter(TONEX_PARAM_COMP_ENABLE, new_val);
+            // Directional control: CW=ON, CCW=OFF
+            if (direction == ENCODER_DIRECTION_CW && !compressor_state) {
+                compressor_state = 1;
+                ESP_LOGI(TAG, "Encoder - Turn compressor ON");
+                usb_modify_parameter(TONEX_PARAM_COMP_ENABLE, 1.0f);
+            } else if (direction == ENCODER_DIRECTION_CCW && compressor_state) {
+                compressor_state = 0;
+                ESP_LOGI(TAG, "Encoder - Turn compressor OFF");
+                usb_modify_parameter(TONEX_PARAM_COMP_ENABLE, 0.0f);
             }
             break;
             
         case UI_NAV_MODULATION:
-            // Toggle modulation on/off
-            {
-                float current_val = get_parameter_value(TONEX_PARAM_MODULATION_ENABLE);
-                float new_val = (current_val > 0.5f) ? 0.0f : 1.0f;
-                ESP_LOGI(TAG, "Encoder - Toggle modulation: %s", (new_val > 0.5f) ? "ON" : "OFF");
-                usb_modify_parameter(TONEX_PARAM_MODULATION_ENABLE, new_val);
+            // Directional control: CW=ON, CCW=OFF
+            if (direction == ENCODER_DIRECTION_CW && !modulation_state) {
+                modulation_state = 1;
+                ESP_LOGI(TAG, "Encoder - Turn modulation ON");
+                usb_modify_parameter(TONEX_PARAM_MODULATION_ENABLE, 1.0f);
+            } else if (direction == ENCODER_DIRECTION_CCW && modulation_state) {
+                modulation_state = 0;
+                ESP_LOGI(TAG, "Encoder - Turn modulation OFF");
+                usb_modify_parameter(TONEX_PARAM_MODULATION_ENABLE, 0.0f);
             }
             break;
             
         case UI_NAV_DELAY:
-            // Toggle delay on/off
-            {
-                float current_val = get_parameter_value(TONEX_PARAM_DELAY_ENABLE);
-                float new_val = (current_val > 0.5f) ? 0.0f : 1.0f;
-                ESP_LOGI(TAG, "Encoder - Toggle delay: %s", (new_val > 0.5f) ? "ON" : "OFF");
-                usb_modify_parameter(TONEX_PARAM_DELAY_ENABLE, new_val);
+            // Directional control: CW=ON, CCW=OFF
+            if (direction == ENCODER_DIRECTION_CW && !delay_state) {
+                delay_state = 1;
+                ESP_LOGI(TAG, "Encoder - Turn delay ON");
+                usb_modify_parameter(TONEX_PARAM_DELAY_ENABLE, 1.0f);
+            } else if (direction == ENCODER_DIRECTION_CCW && delay_state) {
+                delay_state = 0;
+                ESP_LOGI(TAG, "Encoder - Turn delay OFF");
+                usb_modify_parameter(TONEX_PARAM_DELAY_ENABLE, 0.0f);
             }
             break;
             
         case UI_NAV_REVERB:
-            // Toggle reverb on/off
-            {
-                float current_val = get_parameter_value(TONEX_PARAM_REVERB_ENABLE);
-                float new_val = (current_val > 0.5f) ? 0.0f : 1.0f;
-                ESP_LOGI(TAG, "Encoder - Toggle reverb: %s", (new_val > 0.5f) ? "ON" : "OFF");
-                usb_modify_parameter(TONEX_PARAM_REVERB_ENABLE, new_val);
+            // Directional control: CW=ON, CCW=OFF
+            if (direction == ENCODER_DIRECTION_CW && !reverb_state) {
+                reverb_state = 1;
+                ESP_LOGI(TAG, "Encoder - Turn reverb ON");
+                usb_modify_parameter(TONEX_PARAM_REVERB_ENABLE, 1.0f);
+            } else if (direction == ENCODER_DIRECTION_CCW && reverb_state) {
+                reverb_state = 0;
+                ESP_LOGI(TAG, "Encoder - Turn reverb OFF");
+                usb_modify_parameter(TONEX_PARAM_REVERB_ENABLE, 0.0f);
             }
             break;
             
