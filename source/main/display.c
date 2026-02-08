@@ -861,12 +861,85 @@ __attribute__((unused)) void UI_ShowToast(char* text)
 }
 
 /****************************************************************************
+* NAME:        UI_HighlightElement
+* DESCRIPTION: Highlight a UI element for encoder navigation
+* PARAMETERS:  element - UI element to highlight
+* RETURN:      none
+* NOTES:       Uses LVGL border styling to highlight selected element
+****************************************************************************/
+void UI_HighlightElement(ui_element_t element)
+{
+#if CONFIG_TONEX_CONTROLLER_HAS_DISPLAY
+    static lv_obj_t* highlighted_obj = NULL;
+    lv_obj_t* obj = NULL;
+    
+    // Take LVGL mutex
+    if (xSemaphoreTakeRecursive(lvgl_mux, portMAX_DELAY) == pdTRUE)
+    {
+        // Remove previous highlight
+        if (highlighted_obj) {
+            lv_obj_set_style_border_width(highlighted_obj, 0, LV_PART_MAIN);
+        }
+        
+        // Get the LVGL object for the selected element
+        switch (element) {
+            case UI_ELEMENT_PRESET:
+                // Highlight preset display area
+                obj = objects.ui_preset_heading_label;
+                break;
+                
+            case UI_ELEMENT_TEMPO:
+                // Highlight BPM display
+                obj = objects.ui_bpm;
+                break;
+                
+            case UI_ELEMENT_COMPRESSOR:
+                // Highlight compressor status indicator
+                obj = objects.ui_cstatus;
+                break;
+                
+            case UI_ELEMENT_MODULATION:
+                // Highlight modulation status indicator
+                obj = objects.ui_mstatus;
+                break;
+                
+            case UI_ELEMENT_DELAY:
+                // Highlight delay status indicator
+                obj = objects.ui_dstatus;
+                break;
+                
+            case UI_ELEMENT_REVERB:
+                // Highlight reverb status indicator
+                obj = objects.ui_rstatus;
+                break;
+                
+            default:
+                break;
+        }
+        
+        // Apply highlight if object exists
+        if (obj) {
+            lv_obj_set_style_border_width(obj, 3, LV_PART_MAIN);
+            lv_obj_set_style_border_color(obj, lv_color_hex(0xFFFF00), LV_PART_MAIN);  // Yellow
+            highlighted_obj = obj;
+            ESP_LOGI(TAG, "UI element %d highlighted", element);
+        } else {
+            ESP_LOGW(TAG, "UI element %d object not found", element);
+        }
+        
+        // Release LVGL mutex
+        xSemaphoreGiveRecursive(lvgl_mux);
+    }
+#endif
+}
+
+/****************************************************************************
 * NAME:        
 * DESCRIPTION: 
 * PARAMETERS:  
 * RETURN:      
 * NOTES:       
-*****************************************************************************/
+****************************************************************************/
 void UI_SetBankIndex(uint16_t index)
 {
     tUIUpdate ui_update;

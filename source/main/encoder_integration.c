@@ -162,9 +162,8 @@ static void encoder_button_handler(encoder_button_state_t state)
         
         ESP_LOGI(TAG, "Encoder button - Navigate to: %s", nav_names[current_nav_element]);
         
-        // TODO: Highlight selected element on display
-        // This will require adding a function to the display module
-        // control_request_ui_highlight(current_nav_element);
+        // Highlight selected element on display
+        control_request_ui_highlight(current_nav_element);
 #else
         // Tap Tempo mode - button triggers tap tempo
         ESP_LOGI(TAG, "Encoder button pressed - Tap tempo");

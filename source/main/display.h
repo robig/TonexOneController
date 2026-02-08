@@ -43,6 +43,16 @@ bool display_notify_lvgl_flush_ready(esp_lcd_panel_io_handle_t panel_io, esp_lcd
 bool display_on_vsync_event(esp_lcd_panel_handle_t panel, const esp_lcd_rgb_panel_event_data_t *event_data, void *user_data);
 void ui_BPMAnimate(lv_obj_t *target_obj, uint32_t duration);
 
+// UI element types for encoder navigation
+typedef enum {
+    UI_ELEMENT_PRESET = 0,
+    UI_ELEMENT_TEMPO,
+    UI_ELEMENT_COMPRESSOR,
+    UI_ELEMENT_MODULATION,
+    UI_ELEMENT_DELAY,
+    UI_ELEMENT_REVERB
+} ui_element_t;
+
 // thread-safe API for other tasks to update the UI
 void UI_SetUSBStatus(uint8_t state);
 void UI_SetBTStatus(uint8_t state);
@@ -53,6 +63,7 @@ void UI_SetAmpSkin(uint16_t index);
 void UI_SetPresetDescription(char* text);
 void UI_RefreshParameterValues(void);
 void UI_ShowToast(char* text);
+void UI_HighlightElement(ui_element_t element);
 
 #ifdef __cplusplus
 } /*extern "C"*/

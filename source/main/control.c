@@ -78,7 +78,8 @@ enum CommandEvents
     EVENT_SET_USER_TEXT,
     EVENT_SET_CONFIG_ITEM_INT,
     EVENT_SET_CONFIG_ITEM_STRING,
-    EVENT_TRIGGER_TAP_TEMPO
+    EVENT_TRIGGER_TAP_TEMPO,
+    EVENT_UI_HIGHLIGHT
 };
 
 typedef struct
@@ -920,6 +921,14 @@ static uint8_t process_control_command(tControlMessage* message)
                 ControlData.TapTempo.LastTime = current_time;
             }
         } break;
+
+        case EVENT_UI_HIGHLIGHT:
+        {
+#if CONFIG_TONEX_CONTROLLER_HAS_DISPLAY
+            // Update UI to highlight the selected element
+            UI_HighlightElement((ui_element_t)message->Value);
+#endif
+        } break;
     }
 
     return 1;
@@ -1229,6 +1238,29 @@ void control_trigger_tap_tempo(void)
     if (xQueueSend(control_input_queue, (void*)&message, 0) != pdPASS)
     {
         ESP_LOGE(TAG, "control_trigger_tap_tempo queue send failed!");            
+    }
+}
+
+/****************************************************************************
+* NAME:        control_request_ui_highlight
+* DESCRIPTION: Request UI element highlighting for encoder navigation
+* PARAMETERS:  element - UI element to highlight
+* RETURN:      none
+* NOTES:       none
+****************************************************************************/
+void control_request_ui_highlight(uint8_t element)
+{
+    tControlMessage message;
+
+    ESP_LOGI(TAG, "control_request_ui_highlight: %d", element);
+
+    message.Event = EVENT_UI_HIGHLIGHT;
+    message.Value = element;
+
+    // send to queue
+    if (xQueueSend(control_input_queue, (void*)&message, 0) != pdPASS)
+    {
+        ESP_LOGE(TAG, "control_request_ui_highlight queue send failed!");            
     }
 }
 
