@@ -4,10 +4,21 @@ This document describes the rotary encoder integration for the TONEX One Control
 
 ## Overview
 
-The rotary encoder provides an intuitive way to navigate presets and trigger tap tempo:
+The rotary encoder has two configurable modes depending on the platform:
+
+### Mode 1: Tap Tempo (Non-Display Platforms)
+For platforms without a display (e.g., DEVKITC):
 - **Rotate Clockwise**: Next preset
 - **Rotate Counter-Clockwise**: Previous preset
 - **Press Button**: Tap tempo
+
+### Mode 2: UI Navigation (Display Platforms)
+For platforms with a display (e.g., LILYGO T-Display S3, Waveshare 1.9 Touch):
+- **Press Button**: Cycle through UI elements (Preset → Tempo → Compressor → Modulation → Delay → Reverb)
+- **Rotate Encoder**: Change value of selected element
+  - **Preset**: Navigate through presets (CW=next, CCW=previous)
+  - **Tempo**: Adjust BPM (CW=increase, CCW=decrease)
+  - **Compressor/Modulation/Delay/Reverb**: Toggle effect on/off
 
 ## Hardware Requirements
 
@@ -37,13 +48,30 @@ GND         → GND (Common Ground)
 - Connecting middle pin to 3.3V will cause a short circuit
 - If rotation direction is backwards, swap L and R wires
 
-### GPIO Pin Assignment (DEVKITC Platform)
+### GPIO Pin Assignment Examples
 
-Defined in `source/main/main.h`:
+**DEVKITC Platform** (Tap Tempo Mode):
 ```c
 #define ENCODER_CLK_GPIO    GPIO_NUM_12
 #define ENCODER_DT_GPIO     GPIO_NUM_13
 #define ENCODER_SW_GPIO     GPIO_NUM_15
+#define ENCODER_MODE_TAP_TEMPO  // No display - use tap tempo mode
+```
+
+**LILYGO T-Display S3** (UI Navigation Mode):
+```c
+#define ENCODER_CLK_GPIO    GPIO_NUM_13
+#define ENCODER_DT_GPIO     GPIO_NUM_14
+#define ENCODER_SW_GPIO     GPIO_NUM_4
+#define ENCODER_MODE_UI_NAVIGATION  // Has display - use UI navigation mode
+```
+
+**Waveshare 1.9 Touch** (UI Navigation Mode):
+```c
+#define ENCODER_CLK_GPIO    GPIO_NUM_15
+#define ENCODER_DT_GPIO     GPIO_NUM_16
+#define ENCODER_SW_GPIO     GPIO_NUM_18
+#define ENCODER_MODE_UI_NAVIGATION  // Has display - use UI navigation mode
 ```
 
 ## Software Configuration
@@ -71,6 +99,23 @@ idf.py build flash monitor
 ```
 
 ## Implementation Details
+
+### Encoder Modes
+
+The encoder behavior is configured per-platform in `main.h`:
+
+**`ENCODER_MODE_TAP_TEMPO`** - For platforms without displays:
+- Button triggers tap tempo function
+- Rotation always changes presets
+- Simple, single-purpose operation
+
+**`ENCODER_MODE_UI_NAVIGATION`** - For platforms with displays:
+- Button cycles through UI elements
+- Rotation changes the value of the selected element
+- Provides access to multiple parameters without touching the screen
+- Currently supports: Preset, Tempo, Compressor, Modulation, Delay, Reverb
+
+The mode is automatically selected based on the platform's `#define` in `main.h`.
 
 ### Architecture
 
@@ -114,7 +159,7 @@ The encoder integration consists of three main components:
 
 ### Log Output
 
-**Startup:**
+**Startup (Tap Tempo Mode):**
 ```
 I (xxxx) encoder_integration: Initializing encoder integration
 I (xxxx) encoder_integration:   CLK GPIO: 12
@@ -124,16 +169,43 @@ I (xxxx) rotary_encoder: Initializing rotary encoder: CLK=12, DT=13, SW=15
 I (xxxx) rotary_encoder: Encoder rotation pins configured
 I (xxxx) rotary_encoder: Encoder button pin configured
 I (xxxx) rotary_encoder: Rotary encoder initialized successfully
-I (xxxx) encoder_integration: Encoder integration initialized - Rotation: Preset switching, Button: Tap tempo
+I (xxxx) encoder_integration: Encoder integration initialized - Mode: Tap Tempo
+I (xxxx) encoder_integration:   Rotation: Preset switching
+I (xxxx) encoder_integration:   Button: Tap tempo
 ```
 
-**During Use:**
+**Startup (UI Navigation Mode):**
+```
+I (xxxx) encoder_integration: Initializing encoder integration
+I (xxxx) encoder_integration:   CLK GPIO: 13
+I (xxxx) encoder_integration:   DT GPIO: 14
+I (xxxx) encoder_integration:   SW GPIO: 4
+I (xxxx) rotary_encoder: Initializing rotary encoder: CLK=13, DT=14, SW=4
+I (xxxx) rotary_encoder: Encoder rotation pins configured
+I (xxxx) rotary_encoder: Encoder button pin configured
+I (xxxx) rotary_encoder: Rotary encoder initialized successfully
+I (xxxx) encoder_integration: Encoder integration initialized - Mode: UI Navigation
+I (xxxx) encoder_integration:   Button: Cycle through UI elements
+I (xxxx) encoder_integration:   Rotation: Change value of selected element
+```
+
+**During Use (Tap Tempo Mode):**
 ```
 I (xxxx) encoder_integration: Encoder CW - Next preset
 I (xxxx) app_control: control_request_preset_up
 I (xxxx) encoder_integration: Encoder CCW - Previous preset
 I (xxxx) app_control: control_request_preset_down
-I (xxxx) encoder_integration: Encoder button pressed
+I (xxxx) encoder_integration: Encoder button pressed - Tap tempo
+```
+
+**During Use (UI Navigation Mode):**
+```
+I (xxxx) encoder_integration: Encoder button - Navigate to: Tempo
+I (xxxx) encoder_integration: Encoder - Set tempo: 125 BPM
+I (xxxx) encoder_integration: Encoder button - Navigate to: Compressor
+I (xxxx) encoder_integration: Encoder - Toggle compressor: ON
+I (xxxx) encoder_integration: Encoder button - Navigate to: Preset
+I (xxxx) encoder_integration: Encoder CW - Next preset
 ```
 
 ## Troubleshooting
@@ -171,7 +243,7 @@ I (xxxx) encoder_integration: Encoder button pressed
 
 To add encoder support for a new platform:
 
-1. **Add GPIO defines in `main.h`:**
+1. **Add GPIO defines and mode in `main.h`:**
    ```c
    #elif CONFIG_TONEX_CONTROLLER_HARDWARE_PLATFORM_YOUR_PLATFORM
        // ... other platform defines ...
@@ -180,6 +252,11 @@ To add encoder support for a new platform:
        #define ENCODER_CLK_GPIO    GPIO_NUM_XX
        #define ENCODER_DT_GPIO     GPIO_NUM_YY
        #define ENCODER_SW_GPIO     GPIO_NUM_ZZ
+       
+       // Choose mode based on platform capabilities:
+       #define ENCODER_MODE_TAP_TEMPO          // For non-display platforms
+       // OR
+       #define ENCODER_MODE_UI_NAVIGATION      // For display platforms
    ```
 
 2. **Enable in platform sdkconfig:**
@@ -194,6 +271,11 @@ To add encoder support for a new platform:
    - LEDs
    - Display
    - Other peripherals
+
+4. **Select appropriate mode:**
+   - Use `ENCODER_MODE_TAP_TEMPO` for platforms without displays
+   - Use `ENCODER_MODE_UI_NAVIGATION` for platforms with displays
+   - Only define ONE mode per platform
 
 ## Technical Details
 

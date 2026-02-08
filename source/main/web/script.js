@@ -1095,7 +1095,11 @@ function setEffectIcons() {
             var eqPost = document.getElementById("eq_post");
             var rvbPost = document.getElementById("rv_post");
 
-            const container = document.querySelector('.fx_icon_container');
+            const container = document.querySelector('.fx_icon_container_fixed');
+            if (!container) {
+                console.error('fx_icon_container_fixed not found');
+                return;
+            }
             const images = Array.from(container.querySelectorAll('img'));
             var newOrderIds = [];
             var index = 0;
@@ -1308,7 +1312,11 @@ function setEffectIcons() {
             }
 
             // set effect icon order
-            const container = document.querySelector('.fx_icon_container');
+            const container = document.querySelector('.fx_icon_container_fixed');
+            if (!container) {
+                console.error('fx_icon_container_fixed not found');
+                return;
+            }
             const images = Array.from(container.querySelectorAll('img'));
             var newOrderIds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -4853,7 +4861,7 @@ function onWiFiStationSelected() {
 }
         
 function updateEffectsChainIcons() {
-    const container = document.querySelector('.fx_icon_container');
+    const container = document.querySelector('.fx_icon_container_fixed');
     if (!container) return;
 
     // Clear existing content

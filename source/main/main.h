@@ -299,6 +299,7 @@ extern SemaphoreHandle_t I2CMutex_2;
     #define ENCODER_CLK_GPIO    GPIO_NUM_12
     #define ENCODER_DT_GPIO     GPIO_NUM_13
     #define ENCODER_SW_GPIO     GPIO_NUM_15
+    #define ENCODER_MODE_TAP_TEMPO  // No display - use tap tempo mode
 
 #elif CONFIG_TONEX_CONTROLLER_HARDWARE_PLATFORM_M5ATOMS3R    
     // I2C bus 1 
@@ -380,6 +381,12 @@ extern SemaphoreHandle_t I2CMutex_2;
     #define LG_TDISP_S3_TOUCH_IRQ      GPIO_NUM_16
     #define LG_TDISP_S3_TOUCH_RST      GPIO_NUM_21
 
+    // Rotary Encoder
+    #define ENCODER_CLK_GPIO    GPIO_NUM_13
+    #define ENCODER_DT_GPIO     GPIO_NUM_14
+    #define ENCODER_SW_GPIO     GPIO_NUM_4
+    #define ENCODER_MODE_UI_NAVIGATION  // Has display - use UI navigation mode
+
     // Touch
     #define TOUCH_RESET 		       LG_TDISP_S3_TOUCH_RST
     #define TOUCH_INT                  LG_TDISP_S3_TOUCH_IRQ
@@ -420,6 +427,12 @@ extern SemaphoreHandle_t I2CMutex_2;
     // Touch
     #define TOUCH_RESET 		                 GPIO_NUM_17
     #define TOUCH_INT                            GPIO_NUM_21
+
+    // Rotary Encoder
+    #define ENCODER_CLK_GPIO    GPIO_NUM_15
+    #define ENCODER_DT_GPIO     GPIO_NUM_16
+    #define ENCODER_SW_GPIO     GPIO_NUM_18
+    #define ENCODER_MODE_UI_NAVIGATION  // Has display - use UI navigation mode
 
 #elif CONFIG_TONEX_CONTROLLER_HARDWARE_PLATFORM_WAVESHARE_35B
     // I2C bus 1

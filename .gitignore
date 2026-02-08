@@ -42,3 +42,5 @@ source/partition-table-flash_args
 
 # Log files
 source/ignorelogs/
+
+source/tmp
